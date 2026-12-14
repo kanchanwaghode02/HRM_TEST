@@ -18,7 +18,7 @@ test.describe('verify Login Functionality', () =>{
     test('verify My Information option',async({dashboardPage})=>{       
          await dashboardPage.checkMyInfoOption();
     })
-})
+});
 
 // test.describe('login functionality', ()=>{
 //       test.beforeEach(async({page, loginPage, dashboardPage})=>{
@@ -26,5 +26,3 @@ test.describe('verify Login Functionality', () =>{
 //         await dashboardPage.openPage()
 //     })
 // })
-
-

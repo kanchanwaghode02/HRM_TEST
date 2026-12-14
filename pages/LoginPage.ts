@@ -1,6 +1,11 @@
-import {Locator, Page, expect} from '@playwright/test';
+import {Locator, Page, expect, test} from '@playwright/test';
+//import test from 'node:test';
+import { attachment } from "allure-js-commons";
 
-
+export type User={
+    username: string,
+    password: string
+}
 export class LoginPage {
 
     private readonly page: Page; 
@@ -23,30 +28,36 @@ export class LoginPage {
         }
 
         private async enterUsername(Username:string){
-            await this.UsernameField.fill(Username);
-
+            await test.step("Enter value in username field", async ()=>{
+                 await this.UsernameField.fill(Username);
+            })
         }
 
         private async enterPassword(Password:string){
-            await this.PasswordField.fill(Password);
-
+            await test.step("Enter value in password field", async()=>{
+                await this.PasswordField.fill(Password);
+            })
         }
         private async clickLoginButton(){
+            await test.step("to click login button", async()=>{
             await this.LoginButton.click();
-
+            })
         }
-        // async loginToOrangeHrmUsingCreds(username: string, password:string){
+        // sync loginToOrangeHrmUsingCreds(username: string, password:string){
             
         // }
 
         async logintoOrangeHrm(Username: string, Password: string){
+            await test.step("login to orange HRM", async()=>{
             await this.enterUsername(Username);
             await this.enterPassword(Password);
             await this.clickLoginButton();
+            })         
         }
         async checkInvalidLoginSuccess(){
-        await expect (this.alertMessage).toBeVisible()
+            await test.step("invalid success message", async()=>{
+            await expect (this.alertMessage).toBeVisible()
+            })
         }
     }
-        
     

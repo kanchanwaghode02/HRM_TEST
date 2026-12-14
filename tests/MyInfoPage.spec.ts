@@ -15,5 +15,5 @@ test.describe('Verify enterContact details', ()=>{
         await myInfoPage.saveDetailsonPage(Contact_Details.street1, Contact_Details.street2, Contact_Details.city,Contact_Details.state, Contact_Details.postalcode);
         await myInfoPage.verifySuccessfull();
 
-    });
+    })
 })
